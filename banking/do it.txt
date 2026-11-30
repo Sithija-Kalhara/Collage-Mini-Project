@@ -1,0 +1,55 @@
+Step1:
+
+py -m pip install pandas         
+
+
+Step2:
+
+py -c "import pandas as pd; print(pd.__version__)"   
+
+Step:3
+py -m pip install rich    
+
+step 4 
+
+ py database.py
+
+Step:5
+sqlite3 "Banking_Finance/01_Banking_Ready_to_Use.sqlite"  
+
+==========================================
+
+from database import customers, display_table
+
+result = customers
+
+display_table(result, "QNO_1 - JAPANESE CUSTOMER RECORDS")
+
+
+
+=====================================================================
+
+
+
+from database import customers, display_table
+
+result = customers.loc[
+    customers["Age"] > 30,
+    ["CustomerName", "City", "Age"]
+]
+
+result = result.sort_values("Age", ascending=False)
+
+display_table(result, "QNO_2 - CUSTOMERS OLDER THAN 30")
+
+
+=======================================================================
+
+from database import customers, display_table
+
+result = customers.loc[customers["City"].isin(["Delhi", "Mumbai"]),
+    ["CustomerName", "City"]].sort_values("CustomerName")
+
+display_table(result, "QNO_3")
+
+
